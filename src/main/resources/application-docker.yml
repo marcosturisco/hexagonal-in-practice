@@ -1,0 +1,9 @@
+# Profile used by docker-compose: MySQL instead of H2.
+spring:
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:db}:3306/${MYSQL_DATABASE:zoo}
+    username: ${MYSQL_USER}
+    password: ${MYSQL_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: update

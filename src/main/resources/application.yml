@@ -1,0 +1,47 @@
+# Default profile: runs on any machine with Java 17, no database or Docker needed.
+server:
+  port: 8080
+
+spring:
+  application:
+    name: hexagonal-in-practice
+  datasource:
+    url: jdbc:h2:mem:zoo;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: create-drop
+  graphql:
+    graphiql:
+      enabled: true
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: alpha
+    tags-sorter: alpha
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+app:
+  openai:
+    # Optional. Without a key, a local classifier is used.
+    api-key: ${OPENAI_API_KEY:}
+    model: ${OPENAI_MODEL:gpt-4o-mini}
+  security:
+    # Demo users for local runs only. Override them with environment variables anywhere else.
+    users:
+      - username: ${APP_USER:user}
+        password: ${APP_USER_PASSWORD:user}
+        roles: [USER]
+      - username: ${APP_ADMIN:admin}
+        password: ${APP_ADMIN_PASSWORD:admin}
+        roles: [USER, ADMIN]
